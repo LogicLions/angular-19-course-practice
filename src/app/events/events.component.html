@@ -1,0 +1,28 @@
+<h1>Events in Angualar</h1>
+<button class="btn" name="login" (click)="handleClick($event)">Click Event</button>
+
+<br>
+<br>
+
+<div 
+(mouseenter)="handleMouseEnter($event)"
+style="background-color: green; width: 100px; height: 100px;">
+</div>
+
+<br>
+<br>
+
+<div
+(mouseleave)="handleMouseLeave($event)"
+style="background-color: blue; width:100px; height:100px;">
+</div>
+
+<br>
+<br>
+
+<input
+(focus)="handleInput($event)"
+(input)="handleInput($event)"
+(blur)="handleInput($event)"
+/>
+

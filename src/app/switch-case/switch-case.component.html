@@ -1,0 +1,26 @@
+<h1>Switch Case | Control Flow</h1>
+<br>
+<button (click)="handleClick('red')">Red</button>
+<button (click)="handleClick('green')">Green</button>
+<button (click)="handleClick('blue')">Blue</button>
+<button (click)="handleClick('')">Black</button>
+<input (input)="handleInput($event)">
+@switch (color) 
+{
+    @case ('red') 
+    {
+        <h2 style="background-color: red;">Red</h2>   
+    }
+    @case ('green') 
+    {
+        <h2 style="background-color: green;">Green</h2>
+    }
+    @case ('blue') 
+    {
+        <h2 style="background-color: blue;">Blue</h2>   
+    }
+    @default 
+    {
+        <h2 style="background-color: black; color: white;">Black</h2>   
+    }  
+}

@@ -1,0 +1,8 @@
+<h1 style="background-color: lightblue;">Child to parent data transfer in Angular using Output() decorator</h1>
+
+@for(user of parentUsers; track user)
+{
+    <h2>{{user}}</h2>
+}
+
+<app-child (getUsers)="handleUsers($event)"></app-child>

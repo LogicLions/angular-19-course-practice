@@ -1,0 +1,33 @@
+<h1 style="background-color: lightblue;">Pipes in Angular</h1>
+<p>Pipes are feature of Angular to transform the data within templates before it is displayed to User.</p>
+<p>Uses pipe symbol |</p>
+<p>Ex. value | pipe within interpolation</p>
+<p>Build in Pipes - Date, Currency, Decimal, UpperCase, AsyncPipe</p>
+<p>Custom Pipes - Pure, Impure</p>
+<p>Pure: These are the default and are executed only when their input value changes. They are stateless and offer performance benefits due to memoization.</p>
+<p>Impure: These are executed on every change detection cycle, regardless of whether the input value has changed. They are used when the pipe's output depends on external factors or internal state that can change without a direct input change.</p>
+<hr>
+<h2>Custom Pipes:</h2>
+<h3>{{ amount }}</h3>
+<h3>From USD {{ amount | currencyConverter }}</h3>
+<h3>From Chinese yuan:{{ amount | currencyConverter:12 }}</h3>
+<hr>
+<h2>Built In Pipes.</h2>
+<h3>{{ title }}</h3>
+<h3>{{ title | uppercase }}</h3>
+<h3>{{ title | titlecase}}</h3>
+<hr>
+<h3>{{ myDate }}</h3>
+<h3>{{ myDate | date }}</h3>
+<h3>{{ myDate | date:'fullDate' }}</h3>
+<h3>{{ myDate | date:'dd-MM-YYYY hh:mm:ss' }}</h3>
+<hr>
+<h3>{{ money }}</h3>
+<h3>{{ money | currency }}</h3>
+<h3>{{ money | currency:'INR' }}</h3>
+<h3>{{ money | currency:'EUR' }}</h3>
+<hr>
+<h3>{{ decimalNumber }}</h3>
+<h3>{{ decimalNumber | number:'1.1-2' }}</h3>
+<h3>{{ decimalNumber | number:'2.2-4' }}</h3>
+<hr>

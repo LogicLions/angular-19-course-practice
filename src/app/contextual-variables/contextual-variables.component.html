@@ -1,0 +1,52 @@
+<h1>contextual-variables</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Sr. No.</th>
+            <th>Employee Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(emp of employees; track emp; let i = $index)
+        {
+            @if($first || $last)
+            {
+                <tr style="background-color: grey;">
+                    <td>{{i+1}}</td>
+                    <td>{{emp}}</td>
+                </tr>
+            }
+            @else
+            {
+                @if($odd)
+                {
+                    <tr style="background-color: lightgrey;">
+                        <td>{{i+1}}</td>
+                        <td>{{emp}}</td>
+                    </tr>
+                }
+                @if ($even) 
+                {
+                    <tr style="background-color: white;">
+                        <td>{{i+1}}</td>
+                        <td>{{emp}}</td>
+                    </tr>
+                }
+            }
+            @if($last)
+            {
+                <tr style="background-color: black; color: white;">
+                    <td>Total</td>
+                    <td>{{$count}}</td>
+                </tr>
+            }
+        }
+        @empty 
+        {
+            <tr style="text-align: center;">
+                <span>No Results found.</span>
+            </tr>            
+        }
+    </tbody>
+</table>

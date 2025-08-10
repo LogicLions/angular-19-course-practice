@@ -1,0 +1,10 @@
+<div style="border-style: ridge;">
+    <h1 style="background-color: lightblue;">Child Component</h1>
+
+    @for(user of users; track user)
+    {
+        <h2>{{user}}</h2>
+    }
+
+    <button (click)="changeUsers()">Changes Users</button>
+</div>

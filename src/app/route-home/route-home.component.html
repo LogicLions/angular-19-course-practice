@@ -1,0 +1,21 @@
+<h1>Home Page</h1>
+
+<!-- Pass data with Router Link -->
+<!-- <a [routerLink]="['profile', {name:'Sachin B'}]">Go to Profile Page</a> -->
+
+<!-- Pass data with Button click -->
+ <!-- <button (click)="goToProfile()">Go to Profile</button> -->
+
+<!-- Pass data from route.ts -->
+ <a routerLink="profile">Go to Profile</a>
+
+<!-- dynamic routing -->
+<h2>Users List</h2>
+<ul>
+    @for(user of users; track user)
+    {
+        <li>
+            <a routerLink="user/{{user.id}}/{{user.name}}">{{user.name}}</a>
+        </li>
+    }
+</ul>

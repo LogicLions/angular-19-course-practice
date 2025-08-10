@@ -1,0 +1,23 @@
+The error "ng : File C:\\Users\\Admin\\AppData\\Roaming\\npm\\ng.ps1 cannot be loaded because running scripts is disabled on this system" indicates that your system's security settings prevent the execution of PowerShell scripts, including the ng.ps1 file used by the Angular CLI. To resolve this, you need to modify your system's execution policy to allow script execution. 
+Here's how to fix it:
+1. Open PowerShell as Administrator:
+Launch PowerShell with administrative privileges (right-click on the PowerShell icon and select "Run as administrator"). 
+2. Change Execution Policy:
+Run the following command to set the execution policy to RemoteSigned or Unrestricted. The RemoteSigned policy allows scripts signed by a trusted publisher to run, while Unrestricted allows all scripts to run, regardless of the publisher. 
+Code
+
+   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+or
+Code
+
+   Set-ExecutionPolicy Unrestricted -Scope CurrentUser
+according to Learn Microsoft 
+Verify the Change: You can check the current execution policy with Get-ExecutionPolicy.
+Run Your Angular Command: Now you should be able to execute Angular CLI commands without the script loading error.
+Explanation:
+The ng.ps1 file is a PowerShell script that the Angular CLI uses to run certain commands. By default, Windows has a security setting that restricts the execution of scripts, even local ones. This setting is controlled by the execution policy. By changing the execution policy to RemoteSigned or Unrestricted, you allow the Angular CLI to run its scripts. 
+Important Considerations:
+Security:
+Changing the execution policy to Unrestricted can potentially introduce security risks if you are running scripts from untrusted sources. Consider using RemoteSigned if possible, which allows scripts signed by trusted publishers to run. 
+Scope:
+The -Scope CurrentUser argument ensures that the execution policy change only affects the current user, not all users on the system. 

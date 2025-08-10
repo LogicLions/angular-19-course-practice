@@ -1,0 +1,13 @@
+<h1>Effects</h1>
+<h1>{{userName()}}</h1>
+<button (click)="userName.set('Sam')">Update User Name</button>
+
+<hr>
+<h1>{{count()}}</h1>
+<button (click)="toggleHeading()">Toggle Heading</button>
+@if(displayHeading)
+{
+    <h1 style="background-color: yellow;">Heading</h1>
+}
+
+

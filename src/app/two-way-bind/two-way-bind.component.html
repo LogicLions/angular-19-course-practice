@@ -1,0 +1,10 @@
+<h1>Two Way Data Binding</h1>
+
+<input [(ngModel)]="name" placeholder="enter name"/>
+<h1>{{name}}</h1>
+
+<hr>
+<h1>Simple Approach</h1>
+<input (input)="changeUserName($event)" placeholder="Enter name"/>
+<h1>{{userName}}</h1>
+

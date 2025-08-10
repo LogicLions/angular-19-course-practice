@@ -1,0 +1,52 @@
+<h1>Reactive Forms in Angular</h1>
+<hr>
+<h2 style="background-color: lightblue;">Using FormGroup and Validators</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="submitUserForm()">
+    <input type="text" placeholder="Name" formControlName="name">
+    <span *ngIf="name?.hasError('required')" class="error">Name is required. </span>
+    <span *ngIf="name?.invalid && (name?.dirty || name?.touched)" class="error">Must be atleast 4 characters long. </span>
+    <br>
+    <input type="text" placeholder="Email" formControlName="email">
+    <span *ngIf="email?.hasError('required')" class="error">Email is required. </span>
+    <span *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="error">Invalid Email. </span>
+    <br>
+    <input type="text" placeholder="Password" formControlName="password">
+    <span *ngIf="password?.hasError('required')" class="error">Password is required. </span>
+    <span *ngIf="password?.invalid && (password?.dirty || password?.touched)" class="error">Must be atleast 8 characters long. </span>
+    <br>
+    <button>Submit</button>
+    <h3>{{name?.value}}</h3>
+    <h3>{{email?.value}}</h3>
+    <h3>{{password?.value}}</h3>
+</form>
+
+
+<hr>
+
+<h2 style="background-color: lightblue;"> Using Form Group</h2>
+<form [formGroup]="profileForm" (ngSubmit)="submitProfileForm()">
+    <input type="text" placeholder="name" formControlName="name">
+    <br>
+    <input type="text" placeholder="email" formControlName="email">
+    <br>
+    <button>Submit</button>
+    <button type="button" (click)="setProfileValues()">Set Values</button>
+    <h3>{{this.profileForm.value.name}}</h3>
+    <h3>{{this.profileForm.value.email}}</h3>
+
+</form>
+
+<hr>
+<h2 style="background-color: lightblue;">Using FormControl</h2>
+<form action="" method="post">
+    <input type="text" placeholder="user name" [formControl]="userName"/>
+    <br>
+    <input type="text" placeholder="age" [formControl]="age"/>
+    <br>
+    <button type="button" (click)="displayValues()">Display Values</button>
+    <button type="button" (click)="setValues()">Set Values</button>
+    <br>
+    <h2>{{userName.value}}</h2>
+    <h2>{{age.value}}</h2>
+</form>

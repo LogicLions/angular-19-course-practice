@@ -1,0 +1,18 @@
+<h1>Parent to Child Data transfer in Angular</h1>
+<hr>
+<h1 style="background-color: lightcoral;">Parent Component</h1>
+User Name:
+<input #userName placeholder="Enter User Name" (input)="getUserName(userName.value)" type="text">
+<br>
+User City: 
+<select #selectedCity (change)="changeCity(selectedCity.value)">
+    <option value="">None</option>
+    <option value="Pune">Pune</option>
+    <option value="Mumbai">Mumbai</option>
+    <option value="Dehli">Dehli</option>
+</select>
+<br>
+<br>
+<div style="border-style: ridge;">
+    <app-child [user]="name" [city]="userCity"></app-child>
+</div>

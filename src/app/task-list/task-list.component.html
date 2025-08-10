@@ -1,0 +1,12 @@
+<h1>Task List</h1>
+<input [(ngModel)]="task" type="text" placeholder="Enter Task" />
+<button (click)="addTask()">Add Task</button>
+
+@for(task of taskList;track task)
+{
+    <ul class="task-list">
+        <li>{{task.id}}</li>
+        <li>{{task.name}}</li>
+        <li><Button (click)="deleteTask(task.id)">Delete</Button></li>
+    </ul>
+}

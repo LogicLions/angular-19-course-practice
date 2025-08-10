@@ -1,0 +1,53 @@
+<h1 [style.backgroundColor]="headingColor">Directives in Angular</h1>
+
+<h2 [style.backgroundColor]="ngBgColor">*ngIf</h2>
+<div *ngIf="isLoggedOff; else elseBlock">
+    <a href="">Login</a>
+</div>
+<ng-template #elseBlock>
+    <a href="">Log out</a>
+</ng-template>
+
+<div *ngIf="block==1">
+    <h2>Heading 1</h2>
+</div>
+
+<div *ngIf="block==2">
+    <h2>Heading 2</h2>
+</div>
+
+<div *ngIf="block==3">
+    <h2>Heading 3</h2>
+</div>
+<button (click)="changeHeading()">Change Heading</button>
+
+<hr>
+
+<h2 [style.backgroundColor]="ngBgColor">*ngFor</h2>
+<h2>Students array of string</h2>
+<ul>
+    <li *ngFor="let stud of students">
+        {{stud}}
+    </li>
+</ul>
+
+<h2>Students array of objects</h2>
+<ul>
+    <li *ngFor="let stud of studentData">
+        {{stud.id}}, {{stud.name}}, {{stud.age}}
+    </li>
+</ul>
+
+<hr>
+<h2 [style.backgroundColor]="ngBgColor">*ngSwitch</h2>
+<button (click)="changeColor('red')">Red</button>
+<button (click)="changeColor('green')">Green</button>
+<button (click)="changeColor('blue')">Blue</button>
+<div [ngSwitch]="color">
+    <h2 *ngSwitchCase="'red'" style="color: red;">Red</h2>
+    <h2 *ngSwitchCase="'green'" style="color: green;">Green</h2>
+    <h2 *ngSwitchCase="'blue'" style="color: blue;">Blue</h2>
+    <h2 *ngSwitchDefault>No Color</h2>
+</div>
+
+

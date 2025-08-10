@@ -1,0 +1,25 @@
+<h1>For Loop</h1>
+<hr>
+<h2>Users:</h2>
+
+@for(user of users; track user)
+{
+    <h3>{{user}}</h3>
+}
+<hr>
+<h2>Students</h2>
+<h3>
+    <span>Sr. No.</span> 
+    <span>Id</span> 
+    <span>Name</span> 
+</h3>
+@for(stud of students;track stud; let id=$index)
+{
+    <h3>
+        <span>{{id+1}}</span> 
+        <span>{{stud.id}}</span> 
+        <span>{{stud.name}}</span>
+        <span><button (click)="GetName(stud.name)">Get Name</button></span>
+    </h3>
+    
+}

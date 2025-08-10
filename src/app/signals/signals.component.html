@@ -1,0 +1,22 @@
+<h1>Signals</h1>
+
+<h1>x={{x}}</h1>
+
+<h1>count={{count()}}</h1>
+
+<button (click)="count.set(100)">Update Count 100</button>
+
+<button (click)="increaseCount()">Increase Count</button>
+
+<button (click)="count.set(count()-1)">Decrease count</button>
+
+<hr>
+
+<h1>{{id()}}</h1>
+<button (click)="updateId()">Update Id</button>
+
+<hr>
+
+<h1>Computed Signals</h1>
+<h2>a:{{a()}} + b:{{b()}} = c:{{c()}}</h2>
+<button (click)="IncreaseA()">Increase a</button>

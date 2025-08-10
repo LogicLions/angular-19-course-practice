@@ -1,0 +1,16 @@
+<h1>Dynamic Style</h1>
+
+<h1 
+[style.backgroundColor]="bgColor"
+[style.fontSize.pt]="fontSize"
+>Display</h1>
+
+<hr>
+
+<button (click)="toggleSize()">Toggle Size</button>
+
+<h1
+[style.fontSize.pt]="displayBig ? headingBig : headingSmall"
+[style.backgroundColor]="headingColor"
+>Conditional Style</h1>
+

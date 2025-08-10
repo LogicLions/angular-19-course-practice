@@ -1,0 +1,13 @@
+<h1>If Else | Control Flow</h1>
+<br>
+<button (click)="toggle()">{{display?'Show Red':'Show Blue'}}</button>
+<br>
+<br>
+@if(display)
+{
+    <div style="width: 200px; height: 200px; background-color: blue;"></div>
+}
+@else
+{
+    <div style="width: 200px; height: 200px; background-color: red;"></div>
+}

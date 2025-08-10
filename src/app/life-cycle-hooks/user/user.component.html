@@ -1,0 +1,7 @@
+<h1 style="background-color: bisque;">User Component</h1>
+
+<button (click)="increaseCounter()">Counter : {{counter}}</button>
+
+<div style="border-style: ridge;" *ngIf="counter < 5">
+    <app-superhero #superhero [counter]="counter"></app-superhero>
+</div>

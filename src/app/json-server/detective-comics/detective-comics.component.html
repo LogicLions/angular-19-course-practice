@@ -1,0 +1,32 @@
+<h1 style="background-color: lightblue">Detective Comics - Json Server APIs</h1>
+
+<h2>Add Superhero </h2>
+<form #superheroform="ngForm" (ngSubmit)="addOrUpdateHero(superheroform.value)">
+  <input type="text" placeholder="Enter Name" name="name" [ngModel]="selectedHero?.name">
+  <br>
+  <input type="text" placeholder="Enter Real Name" name="realname" [ngModel]="selectedHero?.realname">
+  <br>
+  @if(!selectedHero)
+  {    
+    <button>Add Superhero</button>
+  }
+  @else 
+  {
+    <button>Update Superhero</button>
+  }
+</form>
+
+<hr>
+
+@for(hero of superheroes; track hero.id) 
+{
+<div style="border-style: ridge">
+  <ul>
+    <li> <b>Name:</b> {{ hero.name }}</li>
+    <li> <b>Real Name:</b> {{ hero.realname }}</li>
+    <li><button (click)="deleteHero(hero.id)">Delete</button></li>
+    <li><button (click)="getHeroById(hero.id)">Update</button></li>
+  </ul>
+</div>
+}
+
